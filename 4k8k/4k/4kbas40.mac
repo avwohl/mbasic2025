@@ -183,9 +183,9 @@ KEYWORDS:
 	rdc	<->
 	rdc	<*>
 	rdc	</>
-	rdc	<!>>
+	db	'>'+80h		; >: rdc <!>> would end irpc's list at this '>'
 	rdc	<=>
-	rdc	<!<>
+	db	'<'+80h		; <: rdc <!<> would make irpc read <<>, a nested '<'
 	rdc	<SGN>
 	rdc	<INT>
 	rdc	<ABS>

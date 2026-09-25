@@ -195,7 +195,7 @@ keywords:
 	rdc	<!^>
 	rdc	<AND>
 	rdc	<OR>
-	rdc	<!>>
+	db	'>'+80h			;> (rdc <!>> would end irpc's list at this '>')
 	rdc	<!=>
 	db	'<'+80h			;<
 	rdc	<SGN>
