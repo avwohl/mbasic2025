@@ -128,7 +128,7 @@ kbflen	set	buflen+(buflen/4)	;make krunch buffer somewhat
 	public	errlin,onelin,oneflg,trcflg,buflin,lisprt
 	extrn	strng$,space$,ton,toff
 	extrn	signs
-	public	fbuffr,fbufp1,fbufp27,fbup33,fbup34,fmltt1,fmltt2
+	public	fbuffr,fbufp1,fbup27,fbup33,fbup34,fmltt1,fmltt2
 	public	minutk,plustk,linget,intxt,reddym,reddy
 	extrn	ttychr
 	public	txttab
@@ -1812,7 +1812,7 @@ arg:	ds	1			; precision]
 					;11 bits of exponent
 fbuffr:	ds	1			;buffer for fout
 fbufp1:	ds	26			;5.21: fbuffr+1
-fbufp27: ds	6			;5.21: fbuffr+27
+fbup27: ds	6			;5.21: fbuffr+27
 fbup33: ds	1			;5.21: fbuffr+33
 fbup34: ds	6			;5.21: fbuffr+34
 fmltt1:	ds	1			;5.21: fbuffr+40

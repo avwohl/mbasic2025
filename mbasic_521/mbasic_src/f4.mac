@@ -77,7 +77,7 @@ curncy	set	44o			;use dollar sign as default
 	extrn	ttypos
 	extrn	divmsg,ovrmsg
 	extrn	caltty
-	extrn	fac,faclo,facs,fbuffr,fbufp1,fbufp27,fbup33,fbup34
+	extrn	fac,faclo,facs,fbuffr,fbufp1,fbup27,fbup33,fbup34
 	extrn	fmltt1,fmltt2,minutk,plustk,error,fcerr
 	extrn	chrgtr,outdo,dv0err,strout
 	public	sign
@@ -1871,7 +1871,7 @@ drona1:	inr	m			;increment a byte
 
 					;add or subtract 2 dbl quantities
 					;alters a,c,d,e,h,l
-daddd:	lxi	d,fbufp27		;entry from ddiv
+daddd:	lxi	d,fbup27		;entry from ddiv
 	lxi	h,arglo			;add or subtract fbuffr+^d27 and arg
 	jmp	dadds			;do the operation
 
@@ -2139,7 +2139,7 @@ ddiv2:	stax	d			;store the new highest order byte
 	lxi	h,dfaclo		;get pointer to lo of fac
 	mvi	c,7			;set up a count, shift fac left one
 	call	dshftl			;shift in the next bit in the quotient
-	lxi	h,fbufp27		;get pointer to lo in fbuffr
+	lxi	h,fbup27		;get pointer to lo in fbuffr
 	call	dshflc			;shift dividend one left
 	mov	a,b			;is this the first time and was the
 	ora	a			; subtraction not good? (b will get
