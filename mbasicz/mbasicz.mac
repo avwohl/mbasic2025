@@ -1671,14 +1671,14 @@ fmltt2:	ds	2 ;5.21: fbuffr+41 (plus padding to 43)
 ;
 ; needed for messages in all versions
 ;
-intxt:	dc	' in '
+intxt:	db	' in '
 reddym:	db	0 ;5.21: reddy-1 (null terminator)
 reddy:
-	dc	'Ok'
+	db	'Ok'
 	db	13
 	db	10
 	db	0
-brktxt:	dc	'Break'
+brktxt:	db	'Break'
 	db	0
 
 	page
@@ -3696,7 +3696,7 @@ reline:	PUSH BC ;save back variable pointer
 	LD A,3 ;set three for string
 	JP letcn2 ;do the assignment
 tryagn:
-	dc	'?Redo from start'
+	db	'?Redo from start'
 	db	13
 	db	10
 	db	0
@@ -5816,7 +5816,7 @@ scnex3:	POP DE ;get back current line #
 	DEC HL ;backup pointer
 scnex4:	JP scnext ;5.21: label for indirect jump
 
-linm:	dc	'Undefined line '
+linm:	db	'Undefined line '
 	db	0
 
 scnpt2:	CP ptrcon ;pointer
@@ -5920,7 +5920,7 @@ strnds:	LD (rndx+1),HL
 	CALL rndmn2
 	POP HL ;get back the text pointer
 	RET
-ranmes:	dc	'Random number seed (-32768 to 32767)'
+ranmes:	db	'Random number seed (-32768 to 32767)'
 	db	0
 
 ;
@@ -17366,24 +17366,24 @@ smlstk:	LD A,E ;subtract stack size from top mem
 auttxt:	db	13
 	db	10
 	db	10
-	dc	'Owned by Microsoft'
+	db	'Owned by Microsoft'
 	db	13
 	db	10
 	db	0
 
 
-words:	dc	' Bytes free'
+words:	db	' Bytes free'
 	db	0
 heding:
-	dc	'BASIC-80 Rev. 5.21'
+	db	'BASIC-80 Rev. 5.21'
 	db	13
 	db	10
-	dc	'[CP/M Version]'
+	db	'[CP/M Version]'
 	db	13
 	db	10
-	dc	'Copyright 1977-1981 (C) by Microsoft'
+	db	'Copyright 1977-1981 (C) by Microsoft'
 	db	13,10
-	dc	'Created: 28-Jul-81'
+	db	'Created: 28-Jul-81'
 	db	13,10
 	db	0
 lastwr::;last word of system code+1
