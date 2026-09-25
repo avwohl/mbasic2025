@@ -1,7 +1,7 @@
 #!/bin/bash
-# Build 4K BASIC 4.0 from source
+# Build 4K BASIC 4.0 from a disassembly of the binary
 #
-# Usage: ./build_4k.sh [--regenerate]
+# Usage: ./build_4k_hack.sh [--regenerate]
 #   --regenerate: Force regeneration of disassembly from binary
 #
 # This script:
@@ -9,6 +9,9 @@
 # 2. Applies fixes for overlapping instructions
 # 3. Assembles and links to produce the binary
 # 4. Verifies the output matches the original
+#
+# Step 2 writes its output to 4kbas40.mac, which replaces the annotated
+# source.  Run this script only in a copy of the directory.
 
 set -e
 cd "$(dirname "$0")"

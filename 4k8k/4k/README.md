@@ -19,9 +19,11 @@ The annotations in this reconstruction come from three sources:
 ## Files
 
 - `4kbas40.mac` - Fully annotated source with meaningful labels and comments
-- `4kbas40_new.mac` - Raw disassembly that builds byte-exact to original
+- `4kbas40_new.mac` - Raw disassembly
 - `4kbas40.bin` - Original 4K BASIC 4.0 binary (3833 bytes)
-- `build_4k.sh` - Build script
+- `build_4k.sh` - Build script (builds `4kbas40_new.mac`)
+
+Both sources build byte-exact to the original.
 
 ## Building
 
@@ -44,6 +46,23 @@ A successful build displays:
 ```
 SUCCESS: Output matches original binary!
 ```
+
+ul80 pads its output with zeros to a whole 128-byte record, so the built
+file is 3840 bytes. The script compares the first 3833 bytes.
+
+`build_4k.sh` builds `4kbas40_new.mac`. To build the annotated source:
+
+```bash
+python3 -m um80.um80 4kbas40.mac -o 4kbas40.rel
+python3 -m um80.ul80 4kbas40.rel -o 4kbas40_built.bin -p 0
+head -c 3833 4kbas40_built.bin | cmp 4kbas40.bin -
+```
+
+The genuine MACRO-80 and LINK-80 (3.44) build both sources byte for byte
+too. Give M80 the source with CR LF line endings (given LF only, M80
+assembles nothing), and link with `/P:0`. L80 also writes 3840 bytes, but
+it leaves whatever was in its memory in the last 7, so compare the first
+3833 bytes, as above.
 
 ## Reference Materials
 

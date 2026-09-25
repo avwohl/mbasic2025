@@ -1,9 +1,11 @@
 # Work in Progress - 4K BASIC Disassembly Fix
 
 ## Status
-Fixing 4kbas40.mac to compile and produce an exact binary match with 4kbas40.bin.
+Done. 4kbas40.mac assembles to an exact match of 4kbas40.bin (3833
+bytes), with um80/ul80 and with the genuine MACRO-80/LINK-80. The notes
+below are the history of the fix.
 
-## Current State (Updated)
+## State at the time (since fixed)
 - File compiles to 3833 bytes (matches reference size)
 - 88 address relocation differences remaining
 - All non-address differences (opcode/data bytes) have been fixed
@@ -19,7 +21,7 @@ Fixing 4kbas40.mac to compile and produce an exact binary match with 4kbas40.bin
 7. FAddMem label: Moved label from CALL to LXI HL instruction
 8. FAddMem_load: Line 1432 - changed CALL FAddMem to CALL FAddMem_load
 
-## Remaining Issue - Address Drift
+## Remaining Issue - Address Drift (since fixed)
 The data area has 5 DWs (10 bytes) of reserved space at 0x0160-0x0169.
 The reference has only 9 bytes (0x0160-0x0168).
 This causes all data labels to be 1 byte higher than reference:
@@ -47,10 +49,10 @@ This causes all data labels to be 1 byte higher than reference:
 
 ## Commands
 ```bash
-# Build and test
+# Build and test (ul80 pads the output to 3840 bytes: compare 3833)
 python3 -m um80.um80 4kbas40.mac -o 4kbas40.rel
 python3 -m um80.ul80 4kbas40.rel -o 4kbas40_built.bin -p 0
-cmp 4kbas40.bin 4kbas40_built.bin
+head -c 3833 4kbas40_built.bin | cmp 4kbas40.bin -
 
 # View listing
 python3 -m um80.um80 4kbas40.mac -o 4kbas40.rel -l 4kbas40.lst

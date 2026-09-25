@@ -51,6 +51,10 @@ A successful build displays:
 SUCCESS: Output matches original binary!
 ```
 
+The genuine MACRO-80 and LINK-80 (3.44) build it byte for byte too. Give
+M80 the source with CR LF line endings (given LF only, M80 assembles
+nothing), and link with `/P:0`.
+
 ## Repository
 
 This project is available on GitHub:

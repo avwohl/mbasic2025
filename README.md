@@ -23,13 +23,18 @@ A set of sources labeled "MBASIC 5.2" exists, but while they are in the same fam
 mbasic2025/
 ├── mbasic_52/          # Original MBASIC 5.2 sources (reference)
 ├── mbasic_521/         # recreated 5.21 sources
-├── mbasicz/            # latest available, optimized for z80
-├── 4k8k/               # 4k basic and 8k basic
 │   ├── mbasic_src/     # Reconstructed 5.21 sources
 │   ├── com/            # Reference mbasic.com 5.21 binary
 │   ├── disasm/         # Disassembly of mbasic.com
 │   ├── build.sh        # Build script
 │   └── utils/          # Utility scripts
+├── mbasicz/            # latest available, optimized for z80
+├── 4k8k/               # 4k basic and 8k basic
+│   ├── 4k/             # Altair 4K BASIC 4.0 source, binary, build_4k.sh
+│   ├── 8k/             # Altair 8K BASIC 4.0 source, binary, build_8k.sh
+│   ├── ref/            # BASIC 3.2 disassembly and labels (reference)
+│   └── tests/          # BASIC test programs and traces
+├── mystery_8k/         # OCR of an 8K BASIC assembly listing (not built yet)
 └── README.md
 ```
 
@@ -62,6 +67,37 @@ This will:
 1. Assemble all source modules (`.mac` files) into relocatable object files (`.rel`)
 2. Link them together to produce `out/mbasic_go.com`
 3. Generate a symbol file `out/mbasic_go.sym`
+
+The other variants have their own build scripts, and each script compares
+its output with the historic binary: `mbasicz/build.sh`,
+`4k8k/4k/build_4k.sh` and `4k8k/8k/build_8k.sh`.
+
+### Microsoft MACRO-80 and LINK-80
+
+The genuine MACRO-80 and LINK-80 (version 3.44, run under a CP/M emulator
+such as [cpmemu](https://github.com/avwohl/cpmemu)) also build
+`mbasic_521`, 4K BASIC (`4kbas40_new.mac` and the annotated
+`4kbas40.mac`) and 8K BASIC byte for byte. The .REL files of M80 and
+um80 mix, with either linker. Notes:
+
+- Give M80 the sources with CR LF line endings. The files here end their
+  lines with LF only, and given LF only, M80 assembles nothing: it writes
+  an empty .REL, warns only "%No END statement" and reports no error.
+- M80 keeps six characters of a name. Every PUBLIC and EXTRN name in
+  `mbasic_521` has six characters or fewer, so that a module from M80
+  links with a module from um80.
+- LINK-80 does not clear the memory that `DS` reserves. The last seven
+  bytes of `mbasic_521` (addresses 5FF9-5FFF, the `ds 7` at the end of
+  `init.mac`) come out as whatever L80 had in its memory. ul80 writes
+  zeros there, as the historic binary has.
+- Link the Altair ROMs at 0 (L80 `/P:0`; answer Y to "Origin below loader
+  memory, move anyway").
+- L80 and ul80 write whole 128-byte records. 4K BASIC is 3833 bytes, so
+  the file is 3840 bytes: compare the first 3833. ul80 fills the last 7
+  bytes with zeros; L80 leaves whatever was in its memory there.
+- `mbasicz` builds only with um80. In `.Z80` mode M80 reads `SET` as the
+  Z80 instruction (the directive is `ASET`), and it wants the
+  two-operand forms `ADD A,r`, `ADC A,r` and `SBC A,r`.
 
 ### um80 Toolchain
 

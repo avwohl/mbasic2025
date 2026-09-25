@@ -2,13 +2,14 @@
 """
 Post-process the disassembly to fix:
 1. Overlapping instruction regions
-2. DC (high-bit terminated string) directives -> DB bytes
+2. The DC 'IN' keyword, which is followed by its own 80H terminator (fix_dc_in)
 
 These regions use a clever 8080 trick where a 3-byte instruction (like LXI)
 has a 1-byte instruction (like MVI) embedded starting at byte 2, creating
 two entry points into the same bytes.
 
-DC directives need conversion because um80 doesn't support high-bit termination.
+Other DC directives are kept: um80 (since 0.3.7), like MACRO-80, sets the
+high bit of the last character. convert_dc_to_db() is not used.
 """
 
 import re

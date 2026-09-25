@@ -35,6 +35,16 @@ bintrp -> f4 -> biptrg -> biedit -> biprtu -> bio -> bimisc -> bistrs -> binlin 
 
 Output: `out/mbasic_go.com`
 
+The genuine MACRO-80 and LINK-80 (3.44) build the same binary, and the
+.REL files of M80 and um80 link together with either linker: every PUBLIC
+and EXTRN name has six characters or fewer, as M80 keeps six. Give M80
+the sources with CR LF line endings: the files here end their lines with
+LF only, and given LF only, M80 assembles nothing (it writes an empty
+.REL and warns only "%No END statement"). LINK-80 does not clear the
+memory that `DS` reserves, so the last seven bytes (addresses 5FF9-5FFF,
+the `ds 7` at the end of `init.mac`) come out as whatever L80 had in its
+memory. ul80 writes zeros there, as `com/mbasic.com` has.
+
 ## Files
 
 ### Source Modules (`mbasic_src/`)
