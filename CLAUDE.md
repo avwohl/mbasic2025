@@ -22,3 +22,6 @@ When comparing reference mbasic.com to our build:
 5. Rebuild and repeat
 6. Do NOT look ahead to later differences
 7. Do NOT calculate, report, or think about total byte differences or percentages
+
+## README stays short
+README.md is at most 150 lines. New detail goes in docs/<topic>.md with a one-line link from the README; never add sections to the README.
