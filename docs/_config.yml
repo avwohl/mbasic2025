@@ -1,0 +1,25 @@
+title: MBASIC 5.21
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+chapters:
+  - [index, Overview]
+  - [lexical, Lexical rules]
+  - [grammar, Grammar]
+  - [parser, uplox parser]
+  - [keywords, Keywords and tokens]
+  - [tokens, Tokenized BASIC]
+  - [protected, Protected mode]
+  - [numbers, Numeric formats]
+  - [functions, Functions]
+  - [statements, Statements]
+  - [print-using, PRINT USING]
+  - [files, Files and programs]
+  - [errors, Error codes]
+  - [source_modules, Source modules]
+  - [building, Building]

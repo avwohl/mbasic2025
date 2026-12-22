@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} · {{ site.title }}</title>
+  <link rel="stylesheet" href="{{ '/reference.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header>
+    <a href="{{ '/' | relative_url }}">MBASIC 5.21 <span>for CP/M</span></a>
+    <a href="https://github.com/avwohl/mbasic2025">GitHub</a>
+  </header>
+  <div class="book">
+    <nav aria-label="Chapters">
+      {% for item in site.chapters %}
+        {% assign filename = item[0] | append: '.md' %}
+        {% assign link = item[0] | append: '.html' | prepend: '/' %}
+        <a href="{{ link | relative_url }}"{% if page.name == filename %} aria-current="page"{% endif %}>{{ item[1] }}</a>
+      {% endfor %}
+    </nav>
+    <main id="content">
+      {{ content }}
+      <footer>
+        <a href="#content">Back to top</a>
+        <a href="https://github.com/avwohl/mbasic2025/blob/main/docs/{{ page.path }}">Page source</a>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

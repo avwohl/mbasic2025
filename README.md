@@ -74,6 +74,7 @@ its output with the historic binary: `mbasicz/build.sh`,
 
 ## Documentation
 
+- [MBASIC 5.21 language specification](https://avwohl.github.io/mbasic2025/) and [uplox parser](docs/parser.md).
 - [docs/building.md](docs/building.md): building with the genuine Microsoft MACRO-80 and LINK-80, and the um80 toolchain commands.
 - [docs/source_modules.md](docs/source_modules.md): the source modules of the interpreter, in link order.
 
