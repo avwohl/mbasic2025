@@ -19,162 +19,162 @@ Unused dispatch slots do not define additional keywords. For example, `RESLST` o
 
 | Spelling | Hex | Reference |
 | --- | --- | --- |
-| `END` | `81` | [Statements](statements.md) |
-| `FOR` | `82` | [Statements](statements.md) |
-| `NEXT` | `83` | [Statements](statements.md) |
-| `DATA` | `84` | [Lexical rules](lexical.md) |
-| `INPUT` | `85` | [Statements](statements.md) |
-| `DIM` | `86` | [Statements](statements.md) |
-| `READ` | `87` | [Statements](statements.md) |
-| `LET` | `88` | [Statements](statements.md) |
-| `GOTO` | `89` | [Statements](statements.md) |
-| `GO TO` | `89` | [Statements](statements.md) |
-| `RUN` | `8A` | [Statements](statements.md) |
-| `IF` | `8B` | [Statements](statements.md) |
-| `RESTORE` | `8C` | [Statements](statements.md) |
-| `GOSUB` | `8D` | [Statements](statements.md) |
-| `RETURN` | `8E` | [Statements](statements.md) |
-| `REM` | `8F` | [Lexical rules](lexical.md) |
-| `STOP` | `90` | [Statements](statements.md) |
-| `PRINT` | `91` | [Statements](statements.md) |
-| `CLEAR` | `92` | [Statements](statements.md) |
-| `LIST` | `93` | [Statements](statements.md) |
-| `NEW` | `94` | [Statements](statements.md) |
-| `ON` | `95` | [Statements](statements.md) |
-| `NULL` | `96` | [Statements](statements.md) |
-| `WAIT` | `97` | [Statements](statements.md) |
-| `DEF` | `98` | [Statements](statements.md) |
-| `POKE` | `99` | [Statements](statements.md) |
-| `CONT` | `9A` | [Statements](statements.md) |
-| `OUT` | `9D` | [Statements](statements.md) |
-| `LPRINT` | `9E` | [Statements](statements.md) |
-| `LLIST` | `9F` | [Statements](statements.md) |
-| `WIDTH` | `A1` | [Statements](statements.md) |
-| `ELSE` | `A2` | [Grammar](grammar.md) |
-| `TRON` | `A3` | [Statements](statements.md) |
-| `TROFF` | `A4` | [Statements](statements.md) |
-| `SWAP` | `A5` | [Statements](statements.md) |
-| `ERASE` | `A6` | [Statements](statements.md) |
-| `EDIT` | `A7` | [Statements](statements.md) |
-| `ERROR` | `A8` | [Statements](statements.md) |
-| `RESUME` | `A9` | [Statements](statements.md) |
-| `DELETE` | `AA` | [Statements](statements.md) |
-| `AUTO` | `AB` | [Statements](statements.md) |
-| `RENUM` | `AC` | [Statements](statements.md) |
-| `DEFSTR` | `AD` | [Statements](statements.md) |
-| `DEFINT` | `AE` | [Statements](statements.md) |
-| `DEFSNG` | `AF` | [Statements](statements.md) |
-| `DEFDBL` | `B0` | [Statements](statements.md) |
-| `LINE` | `B1` | [Statements](statements.md) |
-| `WHILE` | `B4` | [Statements](statements.md) |
-| `WEND` | `B5` | [Statements](statements.md) |
-| `CALL` | `B6` | [Statements](statements.md) |
-| `WRITE` | `B7` | [Statements](statements.md) |
-| `COMMON` | `B8` | [Files](files.md) |
-| `CHAIN` | `B9` | [Files](files.md) |
-| `OPTION` | `BA` | [Statements](statements.md) |
-| `RANDOMIZE` | `BB` | [Statements](statements.md) |
-| `SYSTEM` | `BD` | [Files](files.md) |
-| `OPEN` | `BF` | [Files](files.md) |
-| `FIELD` | `C0` | [Files](files.md) |
-| `GET` | `C1` | [Files](files.md) |
-| `PUT` | `C2` | [Files](files.md) |
-| `CLOSE` | `C3` | [Files](files.md) |
-| `LOAD` | `C4` | [Files](files.md) |
-| `MERGE` | `C5` | [Files](files.md) |
-| `FILES` | `C6` | [Files](files.md) |
-| `NAME` | `C7` | [Files](files.md) |
-| `KILL` | `C8` | [Files](files.md) |
-| `LSET` | `C9` | [Files](files.md) |
-| `RSET` | `CA` | [Files](files.md) |
-| `SAVE` | `CB` | [Files](files.md) |
-| `RESET` | `CC` | [Files](files.md) |
+| `END` | `81` | [Flow of control](statements.md#flow-of-control) |
+| `FOR` | `82` | [Loops](statements.md#loops) |
+| `NEXT` | `83` | [Loops](statements.md#loops) |
+| `DATA` | `84` | [Comments and program data](statements.md#comments-and-program-data) |
+| `INPUT` | `85` | [Console input](statements.md#console-input) |
+| `DIM` | `86` | [Variables and declarations](statements.md#variables-and-declarations) |
+| `READ` | `87` | [Comments and program data](statements.md#comments-and-program-data) |
+| `LET` | `88` | [Variables and declarations](statements.md#variables-and-declarations) |
+| `GOTO` | `89` | [Flow of control](statements.md#flow-of-control) |
+| `GO TO` | `89` | [Flow of control](statements.md#flow-of-control) |
+| `RUN` | `8A` | [Program management](statements.md#program-management) |
+| `IF` | `8B` | [Flow of control](statements.md#flow-of-control) |
+| `RESTORE` | `8C` | [Comments and program data](statements.md#comments-and-program-data) |
+| `GOSUB` | `8D` | [Flow of control](statements.md#flow-of-control) |
+| `RETURN` | `8E` | [Flow of control](statements.md#flow-of-control) |
+| `REM` | `8F` | [Comments and program data](statements.md#comments-and-program-data) |
+| `STOP` | `90` | [Flow of control](statements.md#flow-of-control) |
+| `PRINT` | `91` | [Console and printer output](statements.md#console-and-printer-output) |
+| `CLEAR` | `92` | [Program management](statements.md#program-management) |
+| `LIST` | `93` | [Program management](statements.md#program-management) |
+| `NEW` | `94` | [Program management](statements.md#program-management) |
+| `ON` | `95` | [Flow of control](statements.md#flow-of-control) |
+| `NULL` | `96` | [Console and printer output](statements.md#console-and-printer-output) |
+| `WAIT` | `97` | [Machine interface](statements.md#machine-interface) |
+| `DEF` | `98` | [Variables and declarations](statements.md#variables-and-declarations) |
+| `POKE` | `99` | [Machine interface](statements.md#machine-interface) |
+| `CONT` | `9A` | [Flow of control](statements.md#flow-of-control) |
+| `OUT` | `9D` | [Machine interface](statements.md#machine-interface) |
+| `LPRINT` | `9E` | [Console and printer output](statements.md#console-and-printer-output) |
+| `LLIST` | `9F` | [Program management](statements.md#program-management) |
+| `WIDTH` | `A1` | [Console and printer output](statements.md#console-and-printer-output) |
+| `ELSE` | `A2` | [Program and branches](grammar.md#program-and-branches) |
+| `TRON` | `A3` | [Program management](statements.md#program-management) |
+| `TROFF` | `A4` | [Program management](statements.md#program-management) |
+| `SWAP` | `A5` | [Variables and declarations](statements.md#variables-and-declarations) |
+| `ERASE` | `A6` | [Variables and declarations](statements.md#variables-and-declarations) |
+| `EDIT` | `A7` | [Editor commands](statements.md#editor-commands) |
+| `ERROR` | `A8` | [Error control](statements.md#error-control) |
+| `RESUME` | `A9` | [Error control](statements.md#error-control) |
+| `DELETE` | `AA` | [Program management](statements.md#program-management) |
+| `AUTO` | `AB` | [Program management](statements.md#program-management) |
+| `RENUM` | `AC` | [Program management](statements.md#program-management) |
+| `DEFSTR` | `AD` | [Variables and declarations](statements.md#variables-and-declarations) |
+| `DEFINT` | `AE` | [Variables and declarations](statements.md#variables-and-declarations) |
+| `DEFSNG` | `AF` | [Variables and declarations](statements.md#variables-and-declarations) |
+| `DEFDBL` | `B0` | [Variables and declarations](statements.md#variables-and-declarations) |
+| `LINE` | `B1` | [Console input](statements.md#console-input) |
+| `WHILE` | `B4` | [Loops](statements.md#loops) |
+| `WEND` | `B5` | [Loops](statements.md#loops) |
+| `CALL` | `B6` | [Machine interface](statements.md#machine-interface) |
+| `WRITE` | `B7` | [Console and printer output](statements.md#console-and-printer-output) |
+| `COMMON` | `B8` | [CHAIN and COMMON](files.md#chain-and-common) |
+| `CHAIN` | `B9` | [CHAIN and COMMON](files.md#chain-and-common) |
+| `OPTION` | `BA` | [Variables and declarations](statements.md#variables-and-declarations) |
+| `RANDOMIZE` | `BB` | [Variables and declarations](statements.md#variables-and-declarations) |
+| `SYSTEM` | `BD` | [Open and close](files.md#open-and-close) |
+| `OPEN` | `BF` | [Open and close](files.md#open-and-close) |
+| `FIELD` | `C0` | [Random records](files.md#random-records) |
+| `GET` | `C1` | [Random records](files.md#random-records) |
+| `PUT` | `C2` | [Random records](files.md#random-records) |
+| `CLOSE` | `C3` | [Open and close](files.md#open-and-close) |
+| `LOAD` | `C4` | [Program transfer](files.md#program-transfer) |
+| `MERGE` | `C5` | [Program transfer](files.md#program-transfer) |
+| `FILES` | `C6` | [Directory operations](files.md#directory-operations) |
+| `NAME` | `C7` | [Directory operations](files.md#directory-operations) |
+| `KILL` | `C8` | [Directory operations](files.md#directory-operations) |
+| `LSET` | `C9` | [Random records](files.md#random-records) |
+| `RSET` | `CA` | [Random records](files.md#random-records) |
+| `SAVE` | `CB` | [Program transfer](files.md#program-transfer) |
+| `RESET` | `CC` | [Open and close](files.md#open-and-close) |
 
 ## Other single-byte forms
 
 | Spelling | Hex | Reference |
 | --- | --- | --- |
-| `TO` | `CE` | [Grammar](grammar.md) |
-| `THEN` | `CF` | [Grammar](grammar.md) |
-| `TAB(` | `D0` | [Statements](statements.md) |
-| `STEP` | `D1` | [Grammar](grammar.md) |
-| `USR` | `D2` | [Functions](functions.md) |
-| `FN` | `D3` | [Functions](functions.md) |
-| `SPC(` | `D4` | [Statements](statements.md) |
-| `NOT` | `D5` | [Grammar](grammar.md) |
-| `ERL` | `D6` | [Functions](functions.md) |
-| `ERR` | `D7` | [Functions](functions.md) |
-| `STRING$` | `D8` | [Functions](functions.md) |
-| `USING` | `D9` | [PRINT USING](print-using.md) |
-| `INSTR` | `DA` | [Functions](functions.md) |
-| `'` | `DB` | [Lexical rules](lexical.md) |
-| `VARPTR` | `DC` | [Functions](functions.md) |
-| `INKEY$` | `DD` | [Functions](functions.md) |
+| `TO` | `CE` | [Loops](statements.md#loops) |
+| `THEN` | `CF` | [Program and branches](grammar.md#program-and-branches) |
+| `TAB(` | `D0` | [Spacing and line breaks](statements.md#spacing-and-line-breaks) |
+| `STEP` | `D1` | [Loops](statements.md#loops) |
+| `USR` | `D2` | [Memory, hardware and user functions](functions.md#memory-hardware-and-user-functions) |
+| `FN` | `D3` | [Memory, hardware and user functions](functions.md#memory-hardware-and-user-functions) |
+| `SPC(` | `D4` | [Spacing and line breaks](statements.md#spacing-and-line-breaks) |
+| `NOT` | `D5` | [Expressions](grammar.md#expressions) |
+| `ERL` | `D6` | [Memory, hardware and user functions](functions.md#memory-hardware-and-user-functions) |
+| `ERR` | `D7` | [Memory, hardware and user functions](functions.md#memory-hardware-and-user-functions) |
+| `STRING$` | `D8` | [Strings](functions.md#strings) |
+| `USING` | `D9` | [PRINT USING](print-using.md#print-using) |
+| `INSTR` | `DA` | [Strings](functions.md#strings) |
+| `'` | `DB` | [Comments and program data](statements.md#comments-and-program-data) |
+| `VARPTR` | `DC` | [Memory, hardware and user functions](functions.md#memory-hardware-and-user-functions) |
+| `INKEY$` | `DD` | [Console, printer and files](functions.md#console-printer-and-files) |
 
 ## Operators
 
 | Spelling | Hex | Reference |
 | --- | --- | --- |
-| `>` | `EF` | [Grammar](grammar.md) |
-| `=` | `F0` | [Grammar](grammar.md) |
-| `<` | `F1` | [Grammar](grammar.md) |
-| `+` | `F2` | [Grammar](grammar.md) |
-| `-` | `F3` | [Grammar](grammar.md) |
-| `*` | `F4` | [Grammar](grammar.md) |
-| `/` | `F5` | [Grammar](grammar.md) |
-| `^` | `F6` | [Grammar](grammar.md) |
-| `AND` | `F7` | [Grammar](grammar.md) |
-| `OR` | `F8` | [Grammar](grammar.md) |
-| `XOR` | `F9` | [Grammar](grammar.md) |
-| `EQV` | `FA` | [Grammar](grammar.md) |
-| `IMP` | `FB` | [Grammar](grammar.md) |
-| `MOD` | `FC` | [Grammar](grammar.md) |
-| `\` | `FD` | [Grammar](grammar.md) |
+| `>` | `EF` | [Expressions](grammar.md#expressions) |
+| `=` | `F0` | [Expressions](grammar.md#expressions) |
+| `<` | `F1` | [Expressions](grammar.md#expressions) |
+| `+` | `F2` | [Expressions](grammar.md#expressions) |
+| `-` | `F3` | [Expressions](grammar.md#expressions) |
+| `*` | `F4` | [Expressions](grammar.md#expressions) |
+| `/` | `F5` | [Expressions](grammar.md#expressions) |
+| `^` | `F6` | [Expressions](grammar.md#expressions) |
+| `AND` | `F7` | [Expressions](grammar.md#expressions) |
+| `OR` | `F8` | [Expressions](grammar.md#expressions) |
+| `XOR` | `F9` | [Expressions](grammar.md#expressions) |
+| `EQV` | `FA` | [Expressions](grammar.md#expressions) |
+| `IMP` | `FB` | [Expressions](grammar.md#expressions) |
+| `MOD` | `FC` | [Expressions](grammar.md#expressions) |
+| `\` | `FD` | [Expressions](grammar.md#expressions) |
 
 ## Functions with prefix FF
 
 | Spelling | Hex | Reference |
 | --- | --- | --- |
-| `LEFT$` | `FF 81` | [Functions](functions.md) |
-| `RIGHT$` | `FF 82` | [Functions](functions.md) |
-| `MID$` | `FF 83` | [Functions](functions.md) |
-| `SGN` | `FF 84` | [Functions](functions.md) |
-| `INT` | `FF 85` | [Functions](functions.md) |
-| `ABS` | `FF 86` | [Functions](functions.md) |
-| `SQR` | `FF 87` | [Functions](functions.md) |
-| `RND` | `FF 88` | [Functions](functions.md) |
-| `SIN` | `FF 89` | [Functions](functions.md) |
-| `LOG` | `FF 8A` | [Functions](functions.md) |
-| `EXP` | `FF 8B` | [Functions](functions.md) |
-| `COS` | `FF 8C` | [Functions](functions.md) |
-| `TAN` | `FF 8D` | [Functions](functions.md) |
-| `ATN` | `FF 8E` | [Functions](functions.md) |
-| `FRE` | `FF 8F` | [Functions](functions.md) |
-| `INP` | `FF 90` | [Functions](functions.md) |
-| `POS` | `FF 91` | [Functions](functions.md) |
-| `LEN` | `FF 92` | [Functions](functions.md) |
-| `STR$` | `FF 93` | [Functions](functions.md) |
-| `VAL` | `FF 94` | [Functions](functions.md) |
-| `ASC` | `FF 95` | [Functions](functions.md) |
-| `CHR$` | `FF 96` | [Functions](functions.md) |
-| `PEEK` | `FF 97` | [Functions](functions.md) |
-| `SPACE$` | `FF 98` | [Functions](functions.md) |
-| `OCT$` | `FF 99` | [Functions](functions.md) |
-| `HEX$` | `FF 9A` | [Functions](functions.md) |
-| `LPOS` | `FF 9B` | [Functions](functions.md) |
-| `CINT` | `FF 9C` | [Functions](functions.md) |
-| `CSNG` | `FF 9D` | [Functions](functions.md) |
-| `CDBL` | `FF 9E` | [Functions](functions.md) |
-| `FIX` | `FF 9F` | [Functions](functions.md) |
-| `CVI` | `FF AB` | [Functions](functions.md) |
-| `CVS` | `FF AC` | [Functions](functions.md) |
-| `CVD` | `FF AD` | [Functions](functions.md) |
-| `EOF` | `FF AF` | [Functions](functions.md) |
-| `LOC` | `FF B0` | [Functions](functions.md) |
-| `LOF` | `FF B1` | [Functions](functions.md) |
-| `MKI$` | `FF B2` | [Functions](functions.md) |
-| `MKS$` | `FF B3` | [Functions](functions.md) |
-| `MKD$` | `FF B4` | [Functions](functions.md) |
+| `LEFT$` | `FF 81` | [Strings](functions.md#strings) |
+| `RIGHT$` | `FF 82` | [Strings](functions.md#strings) |
+| `MID$` | `FF 83` | [Strings](functions.md#strings) |
+| `SGN` | `FF 84` | [Mathematics](functions.md#mathematics) |
+| `INT` | `FF 85` | [Mathematics](functions.md#mathematics) |
+| `ABS` | `FF 86` | [Mathematics](functions.md#mathematics) |
+| `SQR` | `FF 87` | [Mathematics](functions.md#mathematics) |
+| `RND` | `FF 88` | [Random sequence](functions.md#random-sequence) |
+| `SIN` | `FF 89` | [Mathematics](functions.md#mathematics) |
+| `LOG` | `FF 8A` | [Mathematics](functions.md#mathematics) |
+| `EXP` | `FF 8B` | [Mathematics](functions.md#mathematics) |
+| `COS` | `FF 8C` | [Mathematics](functions.md#mathematics) |
+| `TAN` | `FF 8D` | [Mathematics](functions.md#mathematics) |
+| `ATN` | `FF 8E` | [Mathematics](functions.md#mathematics) |
+| `FRE` | `FF 8F` | [Memory, hardware and user functions](functions.md#memory-hardware-and-user-functions) |
+| `INP` | `FF 90` | [Memory, hardware and user functions](functions.md#memory-hardware-and-user-functions) |
+| `POS` | `FF 91` | [Console, printer and files](functions.md#console-printer-and-files) |
+| `LEN` | `FF 92` | [Strings](functions.md#strings) |
+| `STR$` | `FF 93` | [Conversion and representation](functions.md#conversion-and-representation) |
+| `VAL` | `FF 94` | [Conversion and representation](functions.md#conversion-and-representation) |
+| `ASC` | `FF 95` | [Strings](functions.md#strings) |
+| `CHR$` | `FF 96` | [Strings](functions.md#strings) |
+| `PEEK` | `FF 97` | [Memory, hardware and user functions](functions.md#memory-hardware-and-user-functions) |
+| `SPACE$` | `FF 98` | [Strings](functions.md#strings) |
+| `OCT$` | `FF 99` | [Conversion and representation](functions.md#conversion-and-representation) |
+| `HEX$` | `FF 9A` | [Conversion and representation](functions.md#conversion-and-representation) |
+| `LPOS` | `FF 9B` | [Console, printer and files](functions.md#console-printer-and-files) |
+| `CINT` | `FF 9C` | [Conversion and representation](functions.md#conversion-and-representation) |
+| `CSNG` | `FF 9D` | [Conversion and representation](functions.md#conversion-and-representation) |
+| `CDBL` | `FF 9E` | [Conversion and representation](functions.md#conversion-and-representation) |
+| `FIX` | `FF 9F` | [Mathematics](functions.md#mathematics) |
+| `CVI` | `FF AB` | [Conversion and representation](functions.md#conversion-and-representation) |
+| `CVS` | `FF AC` | [Conversion and representation](functions.md#conversion-and-representation) |
+| `CVD` | `FF AD` | [Conversion and representation](functions.md#conversion-and-representation) |
+| `EOF` | `FF AF` | [Console, printer and files](functions.md#console-printer-and-files) |
+| `LOC` | `FF B0` | [Console, printer and files](functions.md#console-printer-and-files) |
+| `LOF` | `FF B1` | [Console, printer and files](functions.md#console-printer-and-files) |
+| `MKI$` | `FF B2` | [Conversion and representation](functions.md#conversion-and-representation) |
+| `MKS$` | `FF B3` | [Conversion and representation](functions.md#conversion-and-representation) |
+| `MKD$` | `FF B4` | [Conversion and representation](functions.md#conversion-and-representation) |
 
 ## Source
 
