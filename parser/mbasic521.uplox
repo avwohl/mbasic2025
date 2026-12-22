@@ -1,0 +1,208 @@
+# BASIC-80 Rev. 5.21 for CP/M. See docs/grammar.md for the input conventions.
+%grammar mbasic521
+%define lr.type lalr
+%options
+start = program
+
+%keywords
+END FOR NEXT INPUT DIM READ LET GOTO RUN IF RESTORE GOSUB RETURN STOP
+PRINT CLEAR LIST NEW ON NULL WAIT DEF POKE CONT OUT LPRINT LLIST WIDTH
+ELSE TRON TROFF SWAP ERASE EDIT ERROR RESUME DELETE AUTO RENUM
+DEFSTR DEFINT DEFSNG DEFDBL LINE WHILE WEND CALL WRITE COMMON CHAIN
+OPTION RANDOMIZE SYSTEM OPEN FIELD GET PUT CLOSE LOAD MERGE FILES
+NAME KILL LSET RSET SAVE RESET TO THEN STEP FN NOT ERL ERR USING INSTR
+VARPTR AND OR XOR EQV IMP MOD SGN INT ABS SQR RND SIN LOG EXP COS
+TAN ATN FRE INP POS LEN VAL ASC PEEK LPOS CINT CSNG CDBL FIX CVI CVS
+CVD EOF LOC LOF
+AS BASE ALL A P R
+
+%tokens
+EOL = /\r\n|\n|\r/
+SPACE = /[ \t]+/ %skip
+COMMENT = /'[^\r\n]*/
+REMARK = /REM([^A-Z0-9.\r\n][^\r\n]*)?/
+DATA_TEXT = /DATA(([^"A-Z0-9.:\r\n]|"[^"\r\n]*")([^":\r\n]|"[^"\r\n]*")*("[^"\r\n]*)?|"[^"\r\n]*)?/
+GO_TO = /GO[ \t]+TO/
+GO_SUB = /GO[ \t]+SUB/
+TAB = 'TAB('
+SPC = 'SPC('
+INKEY_S = 'INKEY$'
+STRING_S = 'STRING$'
+LEFT_S = 'LEFT$'
+RIGHT_S = 'RIGHT$'
+MID_S = 'MID$'
+STR_S = 'STR$'
+CHR_S = 'CHR$'
+SPACE_S = 'SPACE$'
+OCT_S = 'OCT$'
+HEX_S = 'HEX$'
+MKI_S = 'MKI$'
+MKS_S = 'MKS$'
+MKD_S = 'MKD$'
+USR = /USR([ \t]*[0-9])?/
+FN_NAME = /FN[A-Z][A-Z0-9.]*/
+IDENT = /[A-Z][A-Z0-9.]*/
+STRING = /"[^"\r\n]*"?/
+BIT = /[01]/
+UINT = /[0-9]+/
+NUMBER = /([0-9]+(\.[0-9]*)?|\.[0-9]+)([ED][+-]?[0-9]+|[%!#])?|&H[0-9A-F]+|&O?[0-7]+/
+COLON = ':'
+SEMI = ';'
+COMMA = ','
+DOT = '.'
+QUESTION = '?'
+LP = '('
+RP = ')'
+LB = '['
+RB = ']'
+HASH = '#'
+DOLLAR = '$'
+BANG = '!'
+PERCENT = '%'
+PLUS = '+'
+MINUS = '-'
+TIMES = '*'
+DIVIDE = '/'
+IDIV = /\\/
+POWER = '^'
+EQ = '='
+LT = '<'
+GT = '>'
+
+# Keep calls and sums together in a PRINT list. A sign binds less tightly
+# than a power. The nearest IF takes the ELSE clause.
+%shift
+LP PLUS MINUS POWER ELSE
+
+%rules
+<program> : <program> <line> EOL | ;
+<line> : <opt_uint> <sequence> <comment> ;
+<comment> : COMMENT | ;
+<uint> : UINT | BIT ;
+<opt_uint> : <uint> | ;
+<sequence> : <statement> <more> | <conditional> | ':' <sequence> | ;
+<more> : ':' <sequence> | ;
+<conditional> : IF <expr> <opt_comma> <then> <arm> <else> ;
+<then> : THEN | <goto> ;
+<arm> : <sequence> | <uint> <more> ;
+<else> : ELSE <arm> | ;
+<goto> : GOTO | GO_TO ;
+<gosub> : GOSUB | GO_SUB ;
+<branch> : <goto> | <gosub> ;
+<targets> : <uint> | <targets> ',' <uint> ;
+
+<statement> : REMARK | DATA_TEXT | END | STOP | CONT | NEW | SYSTEM | TRON | TROFF
+    | <branch> <uint> | RETURN
+    | ON <expr> <branch> <targets> | ON ERROR <goto> <uint>
+    | ERROR <expr> | RESUME <opt_uint> | RESUME NEXT
+    | FOR <scalar> '=' <expr> TO <expr> <step> | NEXT | NEXT <scalars>
+    | WHILE <expr> | WEND
+    | <let> <variable> '=' <expr> | MID_S '(' <variable> ',' <expr> <optional_number> ')' '=' <expr>
+    | SWAP <variable> ',' <variable> | DIM <dimensions> | ERASE <scalars>
+    | OPTION BASE BIT | <deftype> <ranges> | COMMON <commons>
+    | DEF <fn> <formals> '=' <expr> | DEF USR '=' <expr>
+    | CALL <scalar> <parameters> | RANDOMIZE <optional_expr>
+    | READ <variables> | RESTORE <opt_uint>
+    | INPUT <prompt> <variables> | INPUT <channel> <variables>
+    | LINE INPUT <prompt> <variable> | LINE INPUT <channel> <variable>
+    | <print> <output> | <print> <channel> <output> | LPRINT <output>
+    | WRITE <values> | WRITE <channel> <values>
+    | WIDTH <expr> | WIDTH LPRINT <expr> | NULL <expr>
+    | OUT <expr> ',' <expr> | POKE <expr> ',' <expr> | WAIT <expr> ',' <expr> <optional_number>
+    | LIST <listing> | LLIST <listing> | DELETE <range> | EDIT <line_ref>
+    | AUTO <start> <increment> | RENUM <start> <renum_tail>
+    | CLEAR <optional_expr> <clear_tail>
+    | RUN | RUN <expr> <run_option> | LOAD <expr> <run_option>
+    | MERGE <expr> | SAVE <expr> <save_option>
+    | CHAIN <merge> <expr> <chain_tail>
+    | OPEN <expr> ',' <file> ',' <expr> <optional_number>
+    | CLOSE | CLOSE <files> | RESET | FILES <optional_expr>
+    | NAME <expr> AS <expr> | KILL <expr>
+    | FIELD <file> <fields> | GET <file> <optional_number> | PUT <file> <optional_number>
+    | LSET <variable> '=' <expr> | RSET <variable> '=' <expr>
+    ;
+<let> : LET | ;
+<step> : STEP <expr> | ;
+<opt_comma> : ',' | ;
+<optional_expr> : <expr> | ;
+<optional_number> : ',' <expr> | ;
+<dimensions> : <array> | <dimensions> ',' <array> ;
+<deftype> : DEFSTR | DEFINT | DEFSNG | DEFDBL ;
+<ranges> : <letters> | <ranges> ',' <letters> ;
+<letters> : <id> | <id> '-' <id> ;
+<commons> : <common> | <commons> ',' <common> ;
+<common> : <scalar> | <scalar> '(' ')' ;
+<formals> : '(' <scalars> ')' | ;
+<parameters> : '(' <variables> ')' | ;
+<scalars> : <scalar> | <scalars> ',' <scalar> ;
+<variables> : <variable> | <variables> ',' <variable> ;
+<variable> : <scalar> | <array> ;
+<array> : <scalar> '(' <exprs> ')' | <scalar> '[' <exprs> ']' ;
+<scalar> : <id> <suffix> ;
+<id> : IDENT | AS | BASE | ALL | A | P | R ;
+<suffix> : '%' | '!' | '#' | '$' | ;
+<fn> : FN_NAME <suffix> | FN <scalar> ;
+
+<prompt> : <opt_semi> | <opt_semi> STRING <sep> ;
+<opt_semi> : ';' | ;
+<sep> : ',' | ';' ;
+<print> : PRINT | '?' ;
+<output> : <items> | <items> USING <expr> ';' <formatted> ;
+<items> : <items> <sep> | <items> <expr> | <items> <space> | ;
+<space> : TAB <expr> ')' | SPC <expr> ')' ;
+<formatted> : <expr> | <expr> <sep> | <expr> <sep> <formatted> ;
+<values> : <write_list> | ;
+<write_list> : <expr> | <write_list> <sep> <expr> ;
+<exprs> : <expr> | <exprs> ',' <expr> ;
+<channel> : '#' <expr> ',' ;
+<file> : <expr> | '#' <expr> ;
+<files> : <file> | <files> ',' <file> ;
+<fields> : ',' <expr> AS <variable> | <fields> ',' <expr> AS <variable> ;
+
+<line_ref> : <uint> | '.' ;
+<listing> : <range> | ;
+<range> : <line_ref> | <line_ref> '-' <start> | '-' <line_ref> ;
+<start> : <line_ref> | ;
+<increment> : ',' <opt_uint> | ;
+<renum_tail> : ',' <start> <increment> | ;
+<clear_tail> : ',' <optional_expr> <clear_stack> | ;
+<clear_stack> : ',' <optional_expr> | ;
+<run_option> : ',' R | ;
+<save_option> : ',' A | ',' P | ;
+<merge> : MERGE | ;
+<chain_tail> : ',' <optional_expr> <chain_options> | ;
+<chain_options> : ',' ALL <delete> | <delete> ;
+<delete> : ',' DELETE <range> | ;
+
+# OPTAB gives the order from the lowest to the highest priority.
+<expr> : <expr> IMP <equivalence> | <equivalence> ;
+<equivalence> : <equivalence> EQV <exclusive> | <exclusive> ;
+<exclusive> : <exclusive> XOR <or> | <or> ;
+<or> : <or> OR <and> | <and> ;
+<and> : <and> AND <not> | <not> ;
+<not> : NOT <not> | <comparison> ;
+<comparison> : <comparison> <relation> <sum> | <sum> ;
+<relation> : '=' | '<' | '>' | '<' '=' | '=' '<' | '>' '=' | '=' '>' | '<' '>' | '>' '<'
+    | '=' '<' '>' | '=' '>' '<' | '<' '=' '>' | '<' '>' '=' | '>' '=' '<' | '>' '<' '=' ;
+<sum> : <sum> '+' <mod> | <sum> '-' <mod> | <mod> ;
+<mod> : <mod> MOD <quotient> | <quotient> ;
+<quotient> : <quotient> IDIV <product> | <product> ;
+<product> : <product> '*' <signed> | <product> '/' <signed> | <signed> ;
+<signed> : '-' <signed> | '+' <signed> | <power> ;
+<power> : <power> '^' <exponent> | <atom> ;
+<exponent> : <atom> | '-' <signed> | '+' <signed> ;
+<atom> : <uint> | NUMBER | '.' | STRING | <variable> | '(' <expr> ')' | <function> ;
+<function> : <unary> '(' <expr> ')' | RND | RND '(' <expr> ')'
+    | LEFT_S '(' <expr> ',' <expr> ')' | RIGHT_S '(' <expr> ',' <expr> ')'
+    | MID_S '(' <expr> ',' <expr> <optional_number> ')'
+    | STRING_S '(' <expr> ',' <expr> ')' | INSTR '(' <expr> ',' <expr> <optional_number> ')'
+    | INPUT '$' '(' <expr> <input_file> ')' | INKEY_S
+    | VARPTR '(' <variable> ')' | VARPTR '(' '#' <expr> ')'
+    | ERR | ERL | <fn> | <fn> '(' <exprs> ')'
+    ;
+<input_file> : ',' <file> | ;
+<unary> : SGN | INT | ABS | SQR | SIN | LOG | EXP | COS | TAN | ATN
+    | FRE | INP | POS | LEN | STR_S | VAL | ASC | CHR_S | PEEK | SPACE_S
+    | OCT_S | HEX_S | LPOS | CINT | CSNG | CDBL | FIX | CVI | CVS | CVD
+    | EOF | LOC | LOF | MKI_S | MKS_S | MKD_S | USR
+    ;
