@@ -1,5 +1,11 @@
+.DS_Store
+.altairsim_history
 **~
 **.sym
 **.prn
+**.PRN
 **.rel
+**.REL
 **\#
+mbasic_521/altairsim/*.com
+mbasic_521/altairsim/*.COM
