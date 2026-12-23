@@ -42,7 +42,8 @@ mbasic2025/
 
 ### Prerequisites
 
-You need **um80**, a MACRO-80 compatible assembler toolchain for Linux.
+The default build uses **um80**, a MACRO-80 compatible toolchain.
+For the optional Microsoft build, see [M80 and L80 under cpmemu](docs/building.md#microsoft-macro-80-and-link-80).
 
 Install from PyPI:
 ```bash
@@ -63,10 +64,9 @@ cd mbasic_521
 ./build.sh
 ```
 
-This will:
-1. Assemble all source modules (`.mac` files) into relocatable object files (`.rel`)
-2. Link them together to produce `out/mbasic_go.com`
-3. Generate a symbol file `out/mbasic_go.sym`
+The script assembles all 14 modules and links the object files into
+`out/mbasic_go.com`. It also writes `out/mbasic_go.sym`. Both builds compare
+the entire program with `com/mbasic.com` and fail if any byte differs.
 
 The other variants have their own build scripts, and each script compares
 its output with the historic binary: `mbasicz/build.sh`,

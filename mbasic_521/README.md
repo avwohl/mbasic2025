@@ -18,32 +18,32 @@ No official source code for MBASIC 5.21 has ever been released. This project rec
 
 ## Building
 
-Requirements:
-- Python 3
-- um80 assembler/linker (`pip install um80`)
-
-To build:
+The default build requires Python 3 and the um80 toolchain (`pip install um80`).
+Run the script from this directory.
 
 ```bash
 ./build.sh
 ```
 
-The build script assembles all modules and links them in the correct order:
+The default build writes `out/mbasic_go.com` and `out/mbasic_go.sym`.
+
+To use Microsoft MACRO-80 and LINK-80, supply your own CP/M copies of both tools.
+The optional build uses [cpmemu](https://github.com/avwohl/cpmemu) and writes
+`out/m80/mbasic.com`. It does not require um80 or a CP/M disk image.
+
+```bash
+M80_COM=/path/to/M80.COM L80_COM=/path/to/L80.COM ./build.sh --m80
+```
+
+Both builds compare all 24,320 bytes with `com/mbasic.com`.
+See [the build notes](../docs/building.md) for the emulator paths and how
+LINK-80 treats the memory that `DS` reserves.
+
+Both builds use the same module order.
+
 ```
 bintrp -> f4 -> biptrg -> biedit -> biprtu -> bio -> bimisc -> bistrs -> binlin -> fiveo -> dskcom -> dcpm -> fivdsk -> init
 ```
-
-Output: `out/mbasic_go.com`
-
-The genuine MACRO-80 and LINK-80 (3.44) build the same binary, and the
-.REL files of M80 and um80 link together with either linker: every PUBLIC
-and EXTRN name has six characters or fewer, as M80 keeps six. Give M80
-the sources with CR LF line endings: the files here end their lines with
-LF only, and given LF only, M80 assembles nothing (it writes an empty
-.REL and warns only "%No END statement"). LINK-80 does not clear the
-memory that `DS` reserves, so the last seven bytes (addresses 5FF9-5FFF,
-the `ds 7` at the end of `init.mac`) come out as whatever L80 had in its
-memory. ul80 writes zeros there, as `com/mbasic.com` has.
 
 ## Files
 
